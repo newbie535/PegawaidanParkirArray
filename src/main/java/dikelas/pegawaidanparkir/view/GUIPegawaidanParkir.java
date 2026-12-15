@@ -63,6 +63,8 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         ButtonDummyConst.addActionListener(e -> aksiDummyConst());
         ButtonDummySet.addActionListener(e -> aksiDummySet());
         ButtonKeluar.addActionListener(e -> System.exit(0));
+        ButtonResetPegawai.addActionListener(e -> aksiResetPegawai());
+        ButtonResetParkir.addActionListener(e -> aksiResetParkir());
         
 
         ComboBoxJenis.addActionListener(e -> aturStatusInputParkir());
@@ -240,6 +242,16 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         LabelTerendah.setText(String.format("Gaji Terendah  : Rp%,d", daftarPegawai.cariTerendah()));
         LabelTertinggi.setText(String.format("Gaji Tertinggi : Rp%,d", daftarPegawai.cariTertinggi()));
     }
+    
+    private void aksiResetPegawai() {
+        if (daftarPegawai.getJumlah() == 0) {
+            JOptionPane.showMessageDialog(this, "Tabel gaji pegawai sudah kosong.");
+            return;
+        }
+        daftarPegawai = new ArrayPegawai();
+        refreshTabelPegawai();
+        aturStatusInputParkir();
+    }
 
     // ==================== LOGIKA TAB 2: PARKIR ====================
     private void aksiTambahParkir() {
@@ -347,6 +359,15 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
             TableParkir.getColumnModel().getColumn(0).setPreferredWidth(30);
         }
     }
+    
+    private void aksiResetParkir() {
+        if (daftarParkir.getJumlah() == 0) {
+            JOptionPane.showMessageDialog(this, "Tabel parkir sudah kosong.");
+            return;
+        }
+        daftarParkir = new ArrayParkir();
+        refreshTabelParkir();
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -391,6 +412,7 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         ButtonTambahPegawai = new javax.swing.JButton();
+        ButtonResetPegawai = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         TextFieldPlat = new javax.swing.JTextField();
@@ -423,6 +445,7 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         jLabel27 = new javax.swing.JLabel();
         jLabel28 = new javax.swing.JLabel();
         ButtonTambahParkir = new javax.swing.JButton();
+        ButtonResetParkir = new javax.swing.JButton();
         LabelJudul = new javax.swing.JLabel();
         ButtonKeluar = new javax.swing.JButton();
 
@@ -514,6 +537,9 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         ButtonTambahPegawai.setText("Tambah");
         ButtonTambahPegawai.addActionListener(this::ButtonTambahPegawaiActionPerformed);
 
+        ButtonResetPegawai.setText("Reset");
+        ButtonResetPegawai.addActionListener(this::ButtonResetPegawaiActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -583,7 +609,9 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(ButtonTambahPegawai)
-                .addGap(93, 93, 93))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(ButtonResetPegawai)
+                .addGap(37, 37, 37))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -632,7 +660,9 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
                     .addComponent(jLabel11)
                     .addComponent(jLabel20))
                 .addGap(22, 22, 22)
-                .addComponent(ButtonTambahPegawai)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ButtonTambahPegawai)
+                    .addComponent(ButtonResetPegawai))
                 .addGap(18, 18, 18)
                 .addComponent(LabelJudulTabel)
                 .addGap(18, 18, 18)
@@ -717,6 +747,8 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
 
         ButtonTambahParkir.setText("Tambah");
 
+        ButtonResetParkir.setText("Reset");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -724,9 +756,7 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2)
-                        .addContainerGap())
+                    .addComponent(jScrollPane2)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -749,8 +779,7 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(105, 105, 105)
-                                .addComponent(LabelJudulParkir)
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(LabelJudulParkir))
                             .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addGap(43, 43, 43)
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -782,12 +811,15 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
                                             .addComponent(TextFieldMenitPulangParkir, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(TextFieldJamPulangParkir, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(7, 7, 7))
-                                    .addComponent(jLabel23))
-                                .addGap(26, 301, Short.MAX_VALUE))))))
+                                    .addComponent(jLabel23))))
+                        .addGap(0, 295, Short.MAX_VALUE)))
+                .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(ButtonTambahParkir)
-                .addGap(99, 99, 99))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ButtonResetParkir)
+                .addGap(26, 26, 26))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -851,9 +883,11 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(TextFieldDetikMasukParkir, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel25))))
-                .addGap(10, 10, 10)
-                .addComponent(ButtonTambahParkir)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(8, 8, 8)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ButtonTambahParkir)
+                    .addComponent(ButtonResetParkir))
+                .addGap(8, 8, 8)
                 .addComponent(LabelJudulParkir)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -933,6 +967,10 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_ButtonTambahPegawaiActionPerformed
 
+    private void ButtonResetPegawaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ButtonResetPegawaiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ButtonResetPegawaiActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -962,6 +1000,8 @@ public class GUIPegawaidanParkir extends javax.swing.JFrame {
     private javax.swing.JButton ButtonDummyConst;
     private javax.swing.JButton ButtonDummySet;
     private javax.swing.JButton ButtonKeluar;
+    private javax.swing.JButton ButtonResetParkir;
+    private javax.swing.JButton ButtonResetPegawai;
     private javax.swing.JButton ButtonTambahParkir;
     private javax.swing.JButton ButtonTambahPegawai;
     private javax.swing.JComboBox<String> ComboBoxGol;
